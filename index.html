@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#faf7f2">
+    <meta name="description" content="A simple birthday wish for Kawtar.">
+    <title>Happy Birthday, Kawtar</title>
+    <link rel="stylesheet" href="styles/birthday.css">
+</head>
+<body data-theme="paper">
+    <main class="page">
+        <div class="theme-picker" role="group" aria-label="Choose a theme">
+            <button class="theme-option" type="button" data-theme-choice="paper" aria-pressed="true">
+                <span class="swatch swatch-paper" aria-hidden="true"></span>
+                Paper
+            </button>
+            <button class="theme-option" type="button" data-theme-choice="rose" aria-pressed="false">
+                <span class="swatch swatch-rose" aria-hidden="true"></span>
+                Rose
+            </button>
+            <button class="theme-option" type="button" data-theme-choice="night" aria-pressed="false">
+                <span class="swatch swatch-night" aria-hidden="true"></span>
+                Night
+            </button>
+        </div>
+
+        <section class="game" aria-labelledby="game-title">
+            <p class="eyebrow">A little birthday game</p>
+            <h1 id="game-title">Find the pairs,<br><span>win your mail.</span></h1>
+            <p class="message">Match the three birthday pairs to unlock a little surprise.</p>
+
+            <div class="game-status" aria-live="polite">
+                <span id="pairCount">0 of 3 pairs</span>
+                <span aria-hidden="true">·</span>
+                <span><span id="moveCount">0</span> tries</span>
+            </div>
+            <div class="card-grid" id="cardGrid" aria-label="Birthday memory match game">
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+                <button class="memory-card" type="button" aria-label="Hidden birthday card" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            </div>
+            <div class="game-actions">
+                <button class="reset-button" id="resetButton" type="button">Shuffle cards</button>
+                <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true">♪ Turn music off</button>
+            </div>
+        </section>
+    </main>
+
+    <audio id="backgroundMusic" src="assets/audio/haggstrom.mp3" preload="metadata"></audio>
+
+    <dialog class="prize-dialog" id="prizeDialog" aria-labelledby="prizeTitle">
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Close prize">&times;</button>
+        <section id="prizeStep">
+            <p class="dialog-eyebrow">YOU DID IT!</p>
+            <h2 id="prizeTitle">Your prize is ready.</h2>
+            <p class="dialog-copy">A little birthday mail has arrived just for you.</p>
+            <button class="prize-button" id="reclaimButton" type="button">Reclaim your prize <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="mail-reveal hidden" id="letterStep" aria-labelledby="letterTitle">
+            <div class="envelope" aria-hidden="true">
+                <span class="envelope-back"></span>
+                <span class="envelope-flap"></span>
+                <span class="envelope-front"></span>
+                <span class="envelope-seal">♡</span>
+            </div>
+            <article class="letter-paper">
+                <div class="mail-header">
+                    <span class="mail-label">A LETTER FOR KAWTAR</span>
+                </div>
+                <p class="letter-subject">A little birthday wish</p>
+                <h2 id="letterTitle">Happy birthday, Kawtar! 🎂</h2>
+                <p>Wishing you a day full of smiles, laughter, and all the little things that make you happy. I hope the year ahead brings you wonderful memories, exciting adventures, and every good thing you deserve.</p>
+                <p>I’m so glad we became friends. Keep being your lovely self, and have the happiest birthday! 💖</p>
+                <p class="letter-signoff">Your online friend (: <span aria-hidden="true">♡</span></p>
+            </article>
+        </section>
+    </dialog>
+
+    <script src="js/birthday.js"></script>
+</body>
+</html>
